@@ -45,6 +45,12 @@
           "precio": "$25.000",
           "foto": "",
           "disponible": true
+        },
+        {
+          "disponible": true,
+          "nombre": "hola hola",
+          "precio": "30000",
+          "descripcion": "."
         }
       ]
     },
