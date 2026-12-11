@@ -9,6 +9,7 @@
 <style>
 :root{--brand:#0046D0;--bg:#f6f8ff;--card:#fff;--ink:#14213d;--mute:#5d6b8a;--line:#e1e7f5;--wa:#25d366;--wa-d:#128c4a}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
 .aviso{background:#fff3c4;color:#5b4a00;font-size:12px;text-align:center;padding:6px 10px}
@@ -30,7 +31,23 @@ nav a:active{background:var(--brand);color:#fff}
 .plato p{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .plato .r{text-align:right;flex-shrink:0;max-width:112px}
 .plato .p{font-weight:800;font-size:15px}
-.pedir{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:13px;font-weight:700;color:#fff;background:var(--wa-d);text-decoration:none;border-radius:99px;padding:6px 14px}
+.add{margin-top:6px;font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--wa-d);border:0;border-radius:99px;padding:7px 16px;cursor:pointer}
+.step{display:inline-flex;align-items:center;margin-top:6px;border:1.5px solid var(--wa-d);border-radius:99px;overflow:hidden}
+.step button{font:inherit;font-size:18px;font-weight:700;line-height:1;width:32px;height:30px;border:0;background:transparent;color:var(--wa-d);cursor:pointer}
+.step span{min-width:24px;text-align:center;font-weight:800;font-size:14px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,20,50,.5);display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0;max-height:88vh;overflow:auto;padding:18px 16px calc(80px + env(safe-area-inset-bottom))}
+.panel h2{margin:0 0 4px;font-size:20px;color:var(--brand)}
+.panel .x{float:right;font-size:26px;line-height:1;border:0;background:none;color:var(--mute);cursor:pointer}
+.linea{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.linea .n{flex:1;min-width:0;font-weight:600;font-size:15px}
+.linea .n small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.linea .step{margin-top:0}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin:14px 0 4px}
+.nota{font-size:12px;color:var(--mute);margin:0 0 12px}
+.panel textarea{width:100%;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:70px;resize:vertical;background:var(--bg);color:var(--ink);margin-bottom:12px}
+.vaciar{display:block;margin:12px auto 0;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 16px;font-size:16px}
 .float{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));padding:0 16px}
 .float .btn{max-width:528px;margin:0 auto;box-shadow:0 6px 18px rgba(37,211,102,.4)}
@@ -43,7 +60,8 @@ footer a{color:var(--brand);font-weight:600;text-decoration:none}
 <body>
 <div class="aviso" id="aviso" hidden>Número de WhatsApp de ejemplo: cargá el real desde el panel (/admin) para que funcionen los botones.</div>
 <div id="app"><p class="err">Cargando…</p></div>
-<div class="float" id="float" hidden><a class="btn" id="wa-main" href="#">💬 Consultar por WhatsApp</a></div>
+<div class="float" id="float" hidden><a class="btn" id="wa-main" href="#">💬 Consultar por WhatsApp</a><button class="btn" id="ver-pedido" type="button" hidden style="width:100%;border:0;font-family:inherit;cursor:pointer"></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="panel" id="panel"></div></div>
 
 <script>
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -63,17 +81,26 @@ fetch("content/site.json?v="+Date.now()).then(function(r){
     return {nombre:c.categoria,items:(c.items||[]).filter(function(i){return i.disponible!==false;}),visible:c.visible!==false};
   }).filter(function(c){return c.visible && c.items.length;});
 
+  var ITEMS={}, cart={};
+  function money(n){return "$"+Math.round(n).toLocaleString("es-AR");}
+  function parsePrice(t){var m=String(t||"").match(/\$\s*([\d.]+)/);return m?parseInt(m[1].replace(/\./g,""),10):null;}
+  try{cart=JSON.parse(sessionStorage.getItem("mm-cart")||"{}")||{};}catch(e){cart={};}
+  function save(){try{sessionStorage.setItem("mm-cart",JSON.stringify(cart));}catch(e){}}
+
   var h='<header>'+(D.logo?'<img src="'+esc(D.logo)+'" alt="'+esc(D.nombre)+'">':'<h1>'+esc(D.nombre)+'</h1>')+
         (D.horario?'<p class="sub">'+esc(D.horario)+'</p>':'')+'</header>';
   if(D.promo) h+='<div class="promo">'+esc(D.promo)+'</div>';
   h+='<nav>'+cats.map(function(c){return '<a href="#'+slug(c.nombre)+'">'+esc(c.nombre)+'</a>';}).join("")+'</nav>';
   h+='<div class="wrap">';
+  var n=0;
   cats.forEach(function(c){
     h+='<h2 class="cat" id="'+slug(c.nombre)+'">'+esc(c.nombre)+'</h2>';
     c.items.forEach(function(i){
+      var k="k"+(n++);
+      ITEMS[k]={nombre:i.nombre,precio:i.precio,num:parsePrice(i.precio),desde:/desde/i.test(i.precio||"")};
       h+='<div class="plato">'+(i.foto?'<img src="'+esc(i.foto)+'" alt="'+esc(i.nombre)+'" loading="lazy" onerror="this.remove()">':'')+
          '<div class="t"><h3>'+esc(i.nombre)+'</h3>'+(i.descripcion?'<p>'+esc(i.descripcion)+'</p>':'')+'</div>'+
-         '<div class="r"><div class="p">'+esc(i.precio)+'</div><a class="pedir" href="'+wa("Hola! Quiero pedir: "+i.nombre)+'">Pedí</a></div></div>';
+         '<div class="r"><div class="p">'+esc(i.precio)+'</div><div class="ctl" data-k="'+k+'"></div></div></div>';
     });
   });
   var ig=String(D.instagram||"").replace(/^@/,"");
@@ -81,6 +108,70 @@ fetch("content/site.json?v="+Date.now()).then(function(r){
   if(ig) pie.push('<a href="https://instagram.com/'+esc(ig)+'">@'+esc(ig)+'</a>');
   h+='<footer>'+pie.join(" · ")+'</footer></div>';
   document.getElementById("app").innerHTML=h;
+
+  // limpiar del carrito platos que ya no existen
+  Object.keys(cart).forEach(function(k){ if(!ITEMS[k]) delete cart[k]; });
+
+  function stepHtml(k,q){return '<div class="step"><button type="button" data-a="menos" data-k="'+k+'" aria-label="Quitar uno">−</button><span>'+q+'</span><button type="button" data-a="mas" data-k="'+k+'" aria-label="Agregar uno">+</button></div>';}
+  function renderCtl(k){
+    var el=document.querySelector('.ctl[data-k="'+k+'"]'); if(!el) return;
+    var q=cart[k]||0;
+    el.innerHTML=q?stepHtml(k,q):'<button type="button" class="add" data-a="mas" data-k="'+k+'">Agregar</button>';
+  }
+  function totales(){
+    var q=0,t=0,ok=true,desde=false;
+    Object.keys(cart).forEach(function(k){var it=ITEMS[k];q+=cart[k];if(it.num==null)ok=false;else t+=it.num*cart[k];if(it.desde)desde=true;});
+    return {q:q,t:t,ok:ok,desde:desde};
+  }
+  function renderBar(){
+    var T=totales(), bar=document.getElementById("ver-pedido"), main=document.getElementById("wa-main");
+    if(T.q){bar.hidden=false;main.hidden=true;bar.textContent="🛒 Ver pedido · "+T.q+(T.q===1?" plato":" platos")+(T.ok?" · "+(T.desde?"desde ":"")+money(T.t):"");}
+    else{bar.hidden=true;main.hidden=false;}
+  }
+  function renderSheet(){
+    var T=totales(), keys=Object.keys(cart);
+    if(!keys.length){closeSheet();return;}
+    var p='<button class="x" type="button" data-a="cerrar" aria-label="Cerrar">×</button><h2>Tu pedido</h2>';
+    keys.forEach(function(k){var it=ITEMS[k];
+      p+='<div class="linea"><div class="n">'+esc(it.nombre)+'<small>'+esc(it.precio)+'</small></div>'+stepHtml(k,cart[k])+'</div>';});
+    if(T.ok) p+='<div class="total"><span>Total estimado</span><span>'+(T.desde?"desde ":"")+money(T.t)+'</span></div>';
+    p+='<p class="nota">'+(T.desde?'Los platos con "Desde" pueden variar según la guarnición elegida. ':'')+'El precio final se confirma por WhatsApp.</p>';
+    p+='<textarea id="aclar" placeholder="Aclaraciones: guarnición, sin algún ingrediente, dirección o retiro…"></textarea>';
+    p+='<a class="btn" id="enviar" href="#">💬 Pedir por WhatsApp</a><button class="vaciar" type="button" data-a="vaciar">Vaciar pedido</button>';
+    var keep=(document.getElementById("aclar")||{}).value||"";
+    document.getElementById("panel").innerHTML=p;
+    document.getElementById("aclar").value=keep;
+    setEnviar();
+  }
+  function mensaje(){
+    var T=totales(), L=["Hola! Quiero hacer este pedido:",""];
+    Object.keys(cart).forEach(function(k){var it=ITEMS[k];L.push("• "+cart[k]+" x "+it.nombre+" ("+it.precio+")");});
+    if(T.ok) L.push("","Total estimado: "+(T.desde?"desde ":"")+money(T.t));
+    var a=((document.getElementById("aclar")||{}).value||"").trim();
+    if(a) L.push("","Aclaraciones: "+a);
+    return L.join("\n");
+  }
+  function setEnviar(){var e=document.getElementById("enviar"); if(e) e.href=wa(mensaje());}
+  function openSheet(){renderSheet();document.getElementById("sheet").classList.add("open");}
+  function closeSheet(){document.getElementById("sheet").classList.remove("open");}
+  function cambiar(k,d){
+    var q=Math.max(0,(cart[k]||0)+d); if(q) cart[k]=q; else delete cart[k];
+    save(); renderCtl(k); renderBar();
+    if(document.getElementById("sheet").classList.contains("open")) renderSheet();
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-a]");
+    if(b){var a=b.getAttribute("data-a"),k=b.getAttribute("data-k");
+      if(a==="mas")cambiar(k,1); else if(a==="menos")cambiar(k,-1);
+      else if(a==="cerrar")closeSheet();
+      else if(a==="vaciar"){Object.keys(cart).forEach(function(x){delete cart[x];renderCtl(x);});save();renderBar();closeSheet();}
+      return;}
+    if(e.target.id==="sheet")closeSheet();
+  });
+  document.addEventListener("input",function(e){if(e.target.id==="aclar")setEnviar();});
+  document.getElementById("ver-pedido").addEventListener("click",openSheet);
+  Object.keys(ITEMS).forEach(renderCtl); renderBar();
+
   document.getElementById("wa-main").href=wa("Hola! Vi el menú y quiero hacer una consulta.");
   document.getElementById("float").hidden=false;
 }).catch(function(){
