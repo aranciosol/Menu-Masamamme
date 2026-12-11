@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú | Masamamme</title>
+<meta name="description" content="Menú de Masamamme. Comida casera que te acompaña. Pedí por WhatsApp.">
+<link rel="icon" href="images/icono.png">
+<style>
+:root{--brand:#0046D0;--bg:#f6f8ff;--card:#fff;--ink:#14213d;--mute:#5d6b8a;--line:#e1e7f5;--wa:#25d366;--wa-d:#128c4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.aviso{background:#fff3c4;color:#5b4a00;font-size:12px;text-align:center;padding:6px 10px}
+header{background:var(--brand);color:#fff;text-align:center;padding:28px 16px 22px}
+header img{width:min(78%,340px);height:auto;display:block;margin:0 auto}
+header h1{margin:0;font-size:28px}
+.sub{margin:10px 0 0;font-size:14px;opacity:.9}
+.promo{background:#fff;color:var(--brand);font-weight:700;font-size:14px;text-align:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--brand);border:1px solid var(--brand);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+nav a:active{background:var(--brand);color:#fff}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+.cat{font-size:20px;color:var(--brand);margin:28px 0 10px;scroll-margin-top:64px}
+.plato{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.plato img{width:76px;height:76px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.plato .t{flex:1;min-width:0}
+.plato h3{margin:0;font-size:16px;line-height:1.25}
+.plato p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.plato .r{text-align:right;flex-shrink:0;max-width:112px}
+.plato .p{font-weight:800;font-size:15px}
+.pedir{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:13px;font-weight:700;color:#fff;background:var(--wa-d);text-decoration:none;border-radius:99px;padding:6px 14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 16px;font-size:16px}
+.float{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%)}
+.float .btn{max-width:528px;margin:0 auto;box-shadow:0 6px 18px rgba(37,211,102,.4)}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}
+footer a{color:var(--brand);font-weight:600;text-decoration:none}
+.err{padding:40px 16px;text-align:center;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso" id="aviso" hidden>Número de WhatsApp de ejemplo: cargá el real desde el panel (/admin) para que funcionen los botones.</div>
+<div id="app"><p class="err">Cargando…</p></div>
+<div class="float" id="float" hidden><a class="btn" id="wa-main" href="#">💬 Consultar por WhatsApp</a></div>
+
+<script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function slug(s){return "c-"+String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+
+fetch("content/site.json?v="+Date.now()).then(function(r){
+  if(!r.ok) throw new Error("sin datos");
+  return r.json();
+}).then(function(D){
+  var tel=String(D.whatsapp||"").replace(/\D/g,"");
+  function wa(msg){return "https://wa.me/"+tel+"?text="+encodeURIComponent(msg);}
+  document.title="Menú | "+(D.nombre||"");
+  if(D.color_principal) document.documentElement.style.setProperty("--brand",D.color_principal);
+  if(tel==="5491100000000") document.getElementById("aviso").hidden=false;
+
+  var cats=(D.carta||[]).map(function(c){
+    return {nombre:c.categoria,items:(c.items||[]).filter(function(i){return i.disponible!==false;}),visible:c.visible!==false};
+  }).filter(function(c){return c.visible && c.items.length;});
+
+  var h='<header>'+(D.logo?'<img src="'+esc(D.logo)+'" alt="'+esc(D.nombre)+'">':'<h1>'+esc(D.nombre)+'</h1>')+
+        (D.horario?'<p class="sub">'+esc(D.horario)+'</p>':'')+'</header>';
+  if(D.promo) h+='<div class="promo">'+esc(D.promo)+'</div>';
+  h+='<nav>'+cats.map(function(c){return '<a href="#'+slug(c.nombre)+'">'+esc(c.nombre)+'</a>';}).join("")+'</nav>';
+  h+='<div class="wrap">';
+  cats.forEach(function(c){
+    h+='<h2 class="cat" id="'+slug(c.nombre)+'">'+esc(c.nombre)+'</h2>';
+    c.items.forEach(function(i){
+      h+='<div class="plato">'+(i.foto?'<img src="'+esc(i.foto)+'" alt="'+esc(i.nombre)+'" loading="lazy" onerror="this.remove()">':'')+
+         '<div class="t"><h3>'+esc(i.nombre)+'</h3>'+(i.descripcion?'<p>'+esc(i.descripcion)+'</p>':'')+'</div>'+
+         '<div class="r"><div class="p">'+esc(i.precio)+'</div><a class="pedir" href="'+wa("Hola! Quiero pedir: "+i.nombre)+'">Pedí</a></div></div>';
+    });
+  });
+  var ig=String(D.instagram||"").replace(/^@/,"");
+  var pie=[D.direccion].filter(Boolean).map(esc);
+  if(ig) pie.push('<a href="https://instagram.com/'+esc(ig)+'">@'+esc(ig)+'</a>');
+  h+='<footer>'+pie.join(" · ")+'</footer></div>';
+  document.getElementById("app").innerHTML=h;
+  document.getElementById("wa-main").href=wa("Hola! Vi el menú y quiero hacer una consulta.");
+  document.getElementById("float").hidden=false;
+}).catch(function(){
+  document.getElementById("app").innerHTML='<p class="err">No se pudo cargar el menú. Probá de nuevo en un momento.</p>';
+});
+</script>
+</body>
+</html>

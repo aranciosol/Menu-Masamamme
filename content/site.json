@@ -1,0 +1,484 @@
+{
+ "nombre": "Masamamme",
+ "logo": "images/logo.png",
+ "color_principal": "#0046D0",
+ "horario": "",
+ "whatsapp": "5491100000000",
+ "direccion": "",
+ "instagram": "@masamamme",
+ "promo": "Promo Open Pay: martes y viernes, únicamente con tarjeta de crédito BBVA.",
+ "carta": [
+  {
+   "categoria": "Platos del día",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Antipasto italiano (fusille)",
+     "descripcion": "Pasta fría con tomate, oliva, aceitunas negras, muzarella y alcaparras.",
+     "precio": "$20.000",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Pastas",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Sorrentinos de jamón y muzarella al filetto",
+     "descripcion": "Con salsa rosa: $24.000 (8 unidades).",
+     "precio": "$22.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Linguine con langostinos",
+     "descripcion": "Pasta italiana seca con refrito de ajo, oliva y langostinos.",
+     "precio": "$25.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Tagliatelli Nero di sepia",
+     "descripcion": "Pasta negra con crema de mejillones y langostinos. Consultar disponibilidad.",
+     "precio": "$25.000",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Ensaladas",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Rúcula, burratina y hongos portobello",
+     "descripcion": "Rúcula, burratina, hongos portobello salteados y nueces.",
+     "precio": "$20.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Rúcula, pera caramelizada y queso azul",
+     "descripcion": "Rúcula, pera caramelizada, queso azul y nueces.",
+     "precio": "$19.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Mix de verdes, tomate y atún",
+     "descripcion": "Mix de verdes, tomate, atún, huevo y choclo.",
+     "precio": "$17.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Rúcula, hongos portobello y bocconcini",
+     "descripcion": "Ensalada de rúcula, hongos portobello y bocconcini.",
+     "precio": "$19.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Caprese con berenjena asada",
+     "descripcion": "Ensalada caprese con berenjena asada.",
+     "precio": "$19.000",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Carnes",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Ojo de bife",
+     "descripcion": "Con papas $24.000 · con puré $24.900 · con vegetales $25.900.",
+     "precio": "Desde $24.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Lomo",
+     "descripcion": "Con papas $26.000 · con puré de papas $26.900 · con vegetales salteados $28.500. Agregado de mostaza Dijon +$2.500.",
+     "precio": "Desde $26.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Wok de lomo",
+     "descripcion": "",
+     "precio": "$24.900",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Milanesas de peceto",
+     "descripcion": "Con papas rústicas $21.000 · con puré $21.500 · con vegetales $22.500.",
+     "precio": "Desde $21.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Milanesas de peceto napolitanas",
+     "descripcion": "Con papas rústicas $21.500 · con puré $22.500 · con vegetales $23.500.",
+     "precio": "Desde $21.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Solomillo de cerdo relleno con ciruela y nuez",
+     "descripcion": "Guarnición de arroz o papas. Con vegetales: $24.000.",
+     "precio": "$23.000",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Pollo",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Milanesas de pollo",
+     "descripcion": "Con papas $17.500 · con puré $18.500.",
+     "precio": "Desde $17.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Milanesas napolitanas de pollo",
+     "descripcion": "Con papas $18.500 · con puré $19.500.",
+     "precio": "Desde $18.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Pollo",
+     "descripcion": "Con papas $19.000 · con puré $19.900.",
+     "precio": "Desde $19.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Wok de pollo",
+     "descripcion": "",
+     "precio": "$17.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Paella de pollo",
+     "descripcion": "",
+     "precio": "$19.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Curry de pollo",
+     "descripcion": "",
+     "precio": "$20.000",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Vegetarianos",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Risotto de hongos y champiñones",
+     "descripcion": "",
+     "precio": "$17.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Risotto caprese",
+     "descripcion": "",
+     "precio": "$17.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Risotto al limón y alcaparras",
+     "descripcion": "",
+     "precio": "$17.000",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Mariscos y pescados",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Cazuela de mariscos",
+     "descripcion": "Con papas.",
+     "precio": "$28.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Paella de mariscos",
+     "descripcion": "Con arroz.",
+     "precio": "$28.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Risotto de langostinos",
+     "descripcion": "",
+     "precio": "$25.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Wok de langostinos",
+     "descripcion": "",
+     "precio": "$25.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Brochettes de langostinos",
+     "descripcion": "10 unidades con salsa criolla y papas rústicas.",
+     "precio": "$27.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Curry de langostinos",
+     "descripcion": "",
+     "precio": "$26.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Gambas al ajillo",
+     "descripcion": "",
+     "precio": "$26.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Wok de salmón",
+     "descripcion": "Consultar disponibilidad.",
+     "precio": "$25.800",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Pizzas a la piedra",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Mozarella",
+     "descripcion": "",
+     "precio": "$18.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Mozarella y anchoas",
+     "descripcion": "",
+     "precio": "$19.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Mozarella y huevo",
+     "descripcion": "",
+     "precio": "$22.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Calabresa",
+     "descripcion": "",
+     "precio": "$24.500",
+     "foto": "",
+     "disponible": false
+    },
+    {
+     "nombre": "Margarita",
+     "descripcion": "",
+     "precio": "$20.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Mozarella y morrón",
+     "descripcion": "",
+     "precio": "$22.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "George",
+     "descripcion": "Pizza bianca con mozarella, hongos y provolone.",
+     "precio": "$22.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Gran Alberto",
+     "descripcion": "Pizza margarita con champiñones y aceitunas negras.",
+     "precio": "$22.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Gran Lidia",
+     "descripcion": "Pizza margarita con champiñones, aceitunas negras y queso azul.",
+     "precio": "$23.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Queso azul, hongos y verdeo",
+     "descripcion": "",
+     "precio": "$22.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Provolone al orégano y ajo",
+     "descripcion": "",
+     "precio": "$22.500",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Fugazzas",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Fugazza Virginia",
+     "descripcion": "Muzarella, queso azul y olivas negras.",
+     "precio": "$23.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Fugazza",
+     "descripcion": "Sin muzarella y con provolone.",
+     "precio": "$19.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Fugazza con muzarella",
+     "descripcion": "",
+     "precio": "$22.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Fugazzetta rellena con muzarella",
+     "descripcion": "",
+     "precio": "$29.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Fugazzetta rellena con jamón y muzarella",
+     "descripcion": "",
+     "precio": "$30.900",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Pizzas napolitanas",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Napolitana",
+     "descripcion": "",
+     "precio": "$22.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Napolitana y provolone",
+     "descripcion": "",
+     "precio": "$22.900",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Napolitana con olivas negras",
+     "descripcion": "",
+     "precio": "$22.900",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Napolitana y jamón",
+     "descripcion": "",
+     "precio": "$24.900",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  },
+  {
+   "categoria": "Pizzas con jamón natural",
+   "visible": true,
+   "items": [
+    {
+     "nombre": "Gran Osvaldo",
+     "descripcion": "Napolitana con jamón, provolone y hongos.",
+     "precio": "$27.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Gran Luis",
+     "descripcion": "Jamón, hongos y queso azul.",
+     "precio": "$23.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Gran Luis extra",
+     "descripcion": "Jamón, hongos y queso azul. Versión extra.",
+     "precio": "$24.000",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Mozarella y jamón",
+     "descripcion": "",
+     "precio": "$23.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Provolone y jamón",
+     "descripcion": "",
+     "precio": "$24.500",
+     "foto": "",
+     "disponible": true
+    },
+    {
+     "nombre": "Jamón y morrón",
+     "descripcion": "",
+     "precio": "$27.500",
+     "foto": "",
+     "disponible": true
+    }
+   ]
+  }
+ ]
+}
